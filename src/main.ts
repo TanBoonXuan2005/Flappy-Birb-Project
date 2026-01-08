@@ -1,12 +1,3 @@
-/**
- * I acknowledge the use of ChatGPT (https://chat.openai.com/)
- * to assist with idea and refine my Flappy Birb code.
- *
- * All submitted code was written by me, modified to match my design,
- * and verified by me through testing.
- *
- */
-
 import "./style.css";
 
 import {
@@ -32,6 +23,7 @@ import {
     shareReplay,
 } from "rxjs";
 import { fromFetch } from "rxjs/fetch";
+import mapUrl from '/assets/map.csv?url';
 
 /** Constants */
 
@@ -644,9 +636,7 @@ export const state$ = (
 // Make sure to leave it in place.
 // You should not need to change this, beware if you are.
 if (typeof window !== "undefined") {
-    const { protocol, hostname, port } = new URL(import.meta.url);
-    const baseUrl = `${protocol}//${hostname}${port ? `:${port}` : ""}`;
-    const csvUrl = `${baseUrl}/assets/map.csv`;
+    const csvUrl = mapUrl;
 
     // prevent Space from scrolling
     window.addEventListener("keydown", e => {
