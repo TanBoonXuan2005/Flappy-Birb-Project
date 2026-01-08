@@ -1,0 +1,104 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Flappy Birb</title>
+    </head>
+    <body>
+        <h1>Flappy Birb</h1>
+        <main id="main" class="flex col">
+            <svg id="svgCanvas" width="600" height="400">
+                <g id="pipes"></g>
+                <g id="gameOver" visibility="hidden">
+                    <rect
+                        x="225"
+                        y="176"
+                        fill="white"
+                        height="48"
+                        width="150"
+                    ></rect>
+                    <text x="235" y="206">Game Over</text>
+                </g>
+                <g id="win" visibility="hidden">
+                    <rect
+                        x="225"
+                        y="176"
+                        fill="white"
+                        height="48"
+                        width="150"
+                        rx="8"
+                        ry="8"
+                    ></rect>
+                    <text x="250" y="206">You win!</text>
+                </g>
+                <g id="restart" visibility="hidden" style="cursor: pointer">
+                    <rect
+                        x="245"
+                        y="236"
+                        fill="white"
+                        height="36"
+                        width="110"
+                        rx="8"
+                        ry="8"
+                    ></rect>
+                    <text x="278" y="260">Restart</text>
+                </g>
+                <g id="pause" visibility="hidden">
+                    <rect
+                        x="225"
+                        y="176"
+                        fill="white"
+                        height="48"
+                        width="150"
+                        rx="8"
+                        ry="8"
+                    ></rect>
+                    <text x="265" y="207">Pause</text>
+                </g>
+                <g id="resume" visibility="hidden" style="cursor: pointer">
+                    <rect
+                        x="245"
+                        y="236"
+                        fill="white"
+                        height="36"
+                        width="110"
+                        rx="8"
+                        ry="8"
+                    ></rect>
+                    <text x="272" y="260">Resume</text>
+                </g>
+                <image
+                    id="bird"
+                    href="assets/birb.png"
+                    x="180"
+                    y="185"
+                    width="42"
+                    height="30"
+                />
+                <image
+                    id="ghostBirb"
+                    href="assets/birb.png"
+                    x="180"
+                    y="185"
+                    width="42"
+                    height="30"
+                    visibility="hidden"
+                    opacity="0.4"
+                />
+            </svg>
+            <div id="sideBar" class="flex col">
+                <div id="info" class="flex col">
+                    <div class="text">
+                        <span class="left">Lives: </span>
+                        <span class="right" id="livesText">...</span>
+                    </div>
+                    <div class="text">
+                        <span class="left">Score: </span>
+                        <span class="right" id="scoreText">...</span>
+                    </div>
+                </div>
+                <div id="pauseDisplay">Press Esc to pause</div>
+            </div>
+        </main>
+        <script type="module" src="./src/main.ts"></script>
+    </body>
+</html>
